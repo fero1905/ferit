@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Lastik Uyumluluk Hesaplayıcı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Lastik Değişim Hesaplayıcı</h1>
+        <p>Eski ve yeni lastik ölçülerini girerek çap farkını kontrol edin.</p>
+        
+        <div class="tire-inputs">
+            <div class="tire-box">
+                <h3>Orijinal Lastik</h3>
+                <input type="number" id="w1" placeholder="Genişlik (örn: 225)">
+                <input type="number" id="a1" placeholder="Yanak (örn: 60)">
+                <input type="number" id="r1" placeholder="Jant (örn: 17)">
+            </div>
+            
+            <div class="tire-box">
+                <h3>Yeni Lastik</h3>
+                <input type="number" id="w2" placeholder="Genişlik (örn: 235)">
+                <input type="number" id="a2" placeholder="Yanak (örn: 55)">
+                <input type="number" id="r2" placeholder="Jant (örn: 18)">
+            </div>
+        </div>
+
+        <button onclick="calculateDiff()">Hesapla</button>
+
+        <div id="result" class="result-box" style="display:none;">
+            <p id="diffText"></p>
+            <p id="statusText"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
