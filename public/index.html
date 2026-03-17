@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR ile Giriş / Çıkış</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+    #reader { width: 300px; margin: auto; }
+    .status { margin-top: 15px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>QR ile Giriş / Çıkış</h1>
+  <div id="reader"></div>
+  <div class="status" id="status">Kameradan QR okutun...</div>
+
+  <script>
+    async function sendToServer(qrText) {
+      try {
+        const res = await fetch("http://localhost:3001/attendance", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: qrText })
+        });
+
+        const data = await res.json();
+        document.getElementById("status").innerText = data.message || "Sunucu yanıt vermedi";
+      } catch (err) {
+        document.getElementById("status").innerText = "Hata: " + err.message;
+      }
+    }
+
+    function onScanSuccess(decodedText, decodedResult) {
+      document.getElementById("status").innerText = "QR Okundu: " + decodedText;
+      sendToServer(decodedText);
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+    html5QrCode.start(
+      { facingMode: "environment" }, 
+      { fps: 10, qrbox: 250 },
+      onScanSuccess
+    ).catch(err => {
+      document.getElementById("status").innerText = "Kamera açılamadı: " + err;
+    });
+  </script>
+</body>
+</html>
